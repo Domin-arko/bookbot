@@ -17,10 +17,10 @@ def get_book_char(filepath): # Funtion to return the number of how many of each 
             book_chars[char] = 1
     return book_chars
 
-def sort_on(item):
+def sort_on(item):   # Sets the key to sort by num in dict
      return(item["num"])
 
-def sort_book_stats(filepath):                                                                          
+def sort_book_stats(filepath):   # sorts the get_book_char function by converting to a list of characters with their values                                                                 
     char_dict = get_book_char(filepath)
     char_list = [{'char': key, 'num': value} for key, value in char_dict.items()]
     char_list.sort(reverse=True, key=sort_on)
@@ -28,13 +28,7 @@ def sort_book_stats(filepath):
         if item["char"].isalpha():
             print(f"{item["char"]}: {item["num"]}")
    
-   # char_list = list(char_dict.items())
-   # char_list.sort(reverse=True, key=sort_on)
-   # individual_dicts = []
-   # for char, count in char_list:
-   #     if char.isalpha():  # Only include alphabetic characters
-   #         individual_dicts.append({char: count})
-   # return individual_dicts
+
    
    
    
